@@ -1,0 +1,13 @@
+const express=require("express")
+const router=express.Router()
+const {jwt}=require("../middleware/token")
+const { admin } = require("../middleware/admin")
+const {getAll,getById,createPicture,updatePriceById,deleteById}=require("../Controllers/pictureController")
+router.use(jwt)
+router.get("/getAll",getAll)
+router.get("/getById/:id",getById)
+router.use(admin)
+router.post("/createPicture",createPicture)
+router.put("/updatePriceById",updatePriceById)
+router.delete("/deleteById",deleteById)
+module.exports=router

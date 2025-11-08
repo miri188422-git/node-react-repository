@@ -1,0 +1,10 @@
+const express=require("express")
+const router=express.Router()
+const {jwt}=require("../middleware/token")
+const { getBasket,addBasket,deleteBasket,deleteOneBasket }=require("../Controllers/basketController")
+router.use(jwt)
+router.get("/getBasket",getBasket)
+router.post("/addBasket",addBasket)
+router.delete("/deleteBasket",deleteBasket)
+router.delete("/deleteBasket/:id",deleteOneBasket)
+module.exports=router
